@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0b">
+  <title>Guía de Estudio · Administración</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="topbar-left">
+          <button type="button" class="nav-back-btn hidden" id="btn-back-menu" aria-label="Volver al menú">
+            ← Menú
+          </button>
+          <div class="brand">
+            <span class="brand-title">Administración</span>
+            <span class="brand-sub" id="session-meta">Menú principal</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" id="btn-stats" aria-expanded="false" aria-label="Ver progreso">
+            <span id="mastery-pill">0/164</span>
+          </button>
+        </div>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </header>
+
+    <!-- Panel rápido de progreso -->
+    <section class="drawer hidden" id="drawer" aria-label="Resumen de progreso">
+      <p class="drawer-label">Tu avance en la memoria</p>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-val" id="stat-mastered">0</span>
+          <span class="stat-key">Dominadas</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-val" id="stat-learning">0</span>
+          <span class="stat-key">En proceso</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-val" id="stat-unseen">164</span>
+          <span class="stat-key">Sin ver</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-val" id="stat-accuracy">0%</span>
+          <span class="stat-key">Precisión</span>
+        </div>
+      </div>
+      <div class="drawer-footer">
+        <span class="drawer-note" id="drawer-streak">Racha actual: 0</span>
+        <div class="reset-wrap">
+          <button type="button" class="text-btn danger" id="btn-reset-ask">Reiniciar progreso</button>
+          <div class="reset-confirm hidden" id="reset-confirm">
+            <button type="button" class="mini-btn danger" id="btn-reset-yes">Confirmar</button>
+            <button type="button" class="mini-btn" id="btn-reset-no">Cancelar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="main">
+      <!-- ==================== MENÚ PRINCIPAL ==================== -->
+      <section class="view" id="view-menu" aria-label="Menú principal">
+        <div class="welcome-card">
+          <div class="welcome-top">
+            <div>
+              <h1 class="welcome-title">Guía de repaso</h1>
+              <p class="welcome-sub" id="menu-status-line">164 preguntas combinadas · Modo oscuro</p>
+            </div>
+            <span class="streak-pill" id="menu-streak-pill">Racha: 0</span>
+          </div>
+          <div class="menu-progress-row">
+            <div class="menu-bar-track">
+              <div class="menu-bar-fill" id="menu-bar-fill"></div>
+            </div>
+            <span class="menu-bar-text" id="menu-bar-text">0% dominado</span>
+          </div>
+          <button type="button" class="resume-btn hidden" id="btn-resume">
+            Continuar sesión en curso →
+          </button>
+        </div>
+
+        <div class="menu-section">
+          <h2 class="section-heading">Opciones para estudiar</h2>
+          <div class="menu-grid">
+            <button type="button" class="menu-card featured" data-action="study" data-mode="smart">
+              <div class="menu-card-head">
+                <span class="menu-card-title">Repaso inteligente</span>
+                <span class="menu-badge">Recomendado</span>
+              </div>
+              <span class="menu-card-desc">Mezcla todo y repite antes lo que fallas.</span>
+            </button>
+
+            <button type="button" class="menu-card" data-action="flashcards">
+              <div class="menu-card-head">
+                <span class="menu-card-title">Tarjetas rápidas</span>
+                <span class="menu-badge">Memoria</span>
+              </div>
+              <span class="menu-card-desc">Recuerda y toca la tarjeta para ver la respuesta.</span>
+            </button>
+
+            <button type="button" class="menu-card" data-action="study" data-mode="weak">
+              <div class="menu-card-head">
+                <span class="menu-card-title">Errores y difíciles</span>
+                <span class="menu-badge" id="menu-weak-badge">0</span>
+              </div>
+              <span class="menu-card-desc">Solo las preguntas falladas o marcadas.</span>
+            </button>
+
+            <button type="button" class="menu-card" data-action="study" data-mode="sprint">
+              <div class="menu-card-head">
+                <span class="menu-card-title">Sesión corta (20)</span>
+                <span class="menu-badge">Ágil</span>
+              </div>
+              <span class="menu-card-desc">20 preguntas al azar para practicar rápido.</span>
+            </button>
+
+            <button type="button" class="menu-card" data-action="concept">
+              <div class="menu-card-head">
+                <span class="menu-card-title">Concepto de Administración</span>
+                <span class="menu-badge">7 partes</span>
+              </div>
+              <span class="menu-card-desc">Escríbelo de memoria y revisa cada bloque.</span>
+            </button>
+
+            <button type="button" class="menu-card" data-action="study" data-mode="all">
+              <div class="menu-card-head">
+                <span class="menu-card-title">Banco completo (164)</span>
+                <span class="menu-badge">Todo</span>
+              </div>
+              <span class="menu-card-desc">Todas las preguntas mezcladas sin repetir.</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-section">
+          <div class="section-head-row">
+            <h2 class="section-heading">Resumen por tema</h2>
+            <span class="section-hint">Incluye modo ocultar claves</span>
+          </div>
+          <div class="topic-list" id="menu-topic-list"></div>
+        </div>
+      </section>
+
+      <!-- ==================== VISTA DE PRÁCTICA (MCQ + CONCEPTO) ==================== -->
+      <section class="view hidden" id="view-study" aria-label="Sesión de preguntas">
+        <article class="card" id="question-card">
+          <div class="card-meta">
+            <span class="meta-counter" id="q-counter">1 / 25</span>
+            <div class="meta-right">
+              <span class="memory-dot" id="q-memory-state">Nueva</span>
+              <button type="button" class="flag-btn" id="btn-flag" aria-pressed="false">
+                Difícil
+              </button>
+            </div>
+          </div>
+
+          <h1 class="question-text" id="q-text">Cargando...</h1>
+
+          <div class="options-list" id="options-list" role="radiogroup" aria-label="Opciones de respuesta"></div>
+
+          <!-- Evocación activa: Concepto de Administración -->
+          <div class="recall-box hidden" id="recall-box">
+            <textarea id="recall-input" class="recall-input" rows="5"
+              placeholder="Escribe el concepto de memoria antes de verificar..." autocomplete="off" autocorrect="off"
+              spellcheck="false"></textarea>
+
+            <div class="recall-tools">
+              <button type="button" class="secondary-btn" id="btn-recall-hint">Ver estructura (7 partes)</button>
+              <button type="button" class="primary-btn" id="btn-recall-check">Comprobar</button>
+            </div>
+
+            <div class="recall-hint hidden" id="recall-hint">
+              <p class="hint-title">Estructura clave para recordar:</p>
+              <ol class="hint-list">
+                <li>Naturaleza: ciencia social, disciplina y técnica</li>
+                <li>Qué aplica: el proceso administrativo (4 fases)</li>
+                <li>Qué optimiza: capital humano y 3 tipos de recursos</li>
+                <li>Cómo: esfuerzo coordinado del grupo social</li>
+                <li>Con qué criterios: eficiencia y eficacia</li>
+                <li>Para qué: lograr un fin común</li>
+              </ol>
+            </div>
+
+            <div class="recall-result hidden" id="recall-result">
+              <div class="chunk-checklist" id="chunk-checklist"></div>
+              <div class="official-answer">
+                <span class="official-label">Definición completa de clase:</span>
+                <p id="official-concept-text"></p>
+              </div>
+              <p class="self-grade-prompt">¿Qué tan bien lo recordaste sin mirar?</p>
+              <div class="self-grade-row">
+                <button type="button" class="grade-btn grade-again" data-grade="again">No lo recordé</button>
+                <button type="button" class="grade-btn grade-hard" data-grade="hard">Con huecos</button>
+                <button type="button" class="grade-btn grade-good" data-grade="good">Completo</button>
+              </div>
+            </div>
+          </div>
+
+          <section class="feedback hidden" id="feedback-box" aria-live="polite">
+            <div class="feedback-head">
+              <span class="feedback-status" id="feedback-status"></span>
+            </div>
+            <p class="feedback-cue" id="feedback-cue"></p>
+            <div class="confidence-row hidden" id="confidence-row">
+              <span class="confidence-label">¿Dudaste al responder?</span>
+              <button type="button" class="mini-btn" id="btn-mark-doubt">Repasar pronto</button>
+            </div>
+          </section>
+        </article>
+
+        <!-- Fin de ronda -->
+        <section class="card summary-card hidden" id="summary-card">
+          <h2 class="summary-title" id="summary-title">Ronda completada</h2>
+          <p class="summary-sub" id="summary-sub"></p>
+          <div class="stats-grid three">
+            <div class="stat-box">
+              <span class="stat-val" id="sum-correct">0</span>
+              <span class="stat-key">Aciertos</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-val" id="sum-wrong">0</span>
+              <span class="stat-key">Errores</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-val" id="sum-rate">0%</span>
+              <span class="stat-key">En ronda</span>
+            </div>
+          </div>
+          <div class="summary-actions">
+            <button type="button" class="primary-btn" id="btn-continue-smart">Continuar repaso</button>
+            <button type="button" class="secondary-btn" id="btn-review-mistakes">Repasar solo errores</button>
+            <button type="button" class="text-btn" id="btn-summary-menu">Volver al menú</button>
+          </div>
+        </section>
+      </section>
+
+      <!-- ==================== VISTA DE TARJETAS RÁPIDAS (FLASHCARDS) ==================== -->
+      <section class="view hidden" id="view-flashcards" aria-label="Tarjetas rápidas">
+        <div class="card-meta fc-meta">
+          <span class="meta-counter" id="fc-counter">1 / 25</span>
+          <div class="meta-right">
+            <span class="memory-dot" id="fc-memory-state">Nueva</span>
+            <button type="button" class="flag-btn" id="fc-btn-flag" aria-pressed="false">Difícil</button>
+          </div>
+        </div>
+
+        <button type="button" class="flashcard" id="flashcard-btn" aria-expanded="false">
+          <span class="fc-side-label" id="fc-side-label">Pregunta · Toca para revelar</span>
+          <p class="fc-question" id="fc-question"></p>
+          <div class="fc-answer-wrap hidden" id="fc-answer-wrap">
+            <div class="fc-divider"></div>
+            <span class="fc-answer-label">Respuesta correcta</span>
+            <p class="fc-answer" id="fc-answer"></p>
+            <p class="fc-cue" id="fc-cue"></p>
+          </div>
+        </button>
+
+        <div class="fc-controls" id="fc-controls">
+          <button type="button" class="primary-btn fc-reveal-btn" id="fc-reveal-btn">Ver respuesta</button>
+          <div class="self-grade-row hidden" id="fc-grade-row">
+            <button type="button" class="grade-btn grade-again" data-fc-grade="again">No la sabía</button>
+            <button type="button" class="grade-btn grade-hard" data-fc-grade="hard">Con duda</button>
+            <button type="button" class="grade-btn grade-good" data-fc-grade="good">La dominé</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VISTA DE RESÚMENES POR TEMA ==================== -->
+      <section class="view hidden" id="view-topics" aria-label="Resúmenes por tema">
+        <div class="topic-tabs" id="topic-tabs" role="tablist"></div>
+
+        <div class="topic-toolbar">
+          <span class="topic-toolbar-hint">Toca los recuadros ocultos para autoevaluarte</span>
+          <button type="button" class="toggle-pill" id="btn-toggle-cloze" aria-pressed="false">
+            Ocultar claves
+          </button>
+        </div>
+
+        <article class="card topic-content" id="topic-content"></article>
+
+        <div class="topic-bottom-cta">
+          <button type="button" class="primary-btn" id="btn-topic-study">Practicar con preguntas mezcladas</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Barra inferior fija solo para práctica MCQ/Concepto -->
+    <footer class="bottom-bar hidden" id="bottom-bar">
+      <button type="button" class="secondary-btn" id="btn-skip">Saltar</button>
+      <button type="button" class="primary-btn" id="btn-next" disabled>Siguiente</button>
+    </footer>
+  </div>
+
+  <script src="questions.js" defer></script>
+  <script src="summaries.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+
+</html>
